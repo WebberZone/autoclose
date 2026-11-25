@@ -4,7 +4,7 @@ Contributors: webberzone, Ajay
 Donate link: https://wzn.io/donate-wz
 Stable tag: 3.2.3
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPL v2 or later
 
