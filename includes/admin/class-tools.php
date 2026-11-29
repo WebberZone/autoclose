@@ -34,7 +34,18 @@ class Tools {
 	 * @since 3.0.0
 	 */
 	public function __construct() {
-		// Constructor code.
+		Hook_Registry::add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+	}
+
+	/**
+	 * Enqueue the shared dialog on the Tools page.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public function enqueue_assets( $hook ) {
+		if ( 'tools_page_acc_tools_page' === $hook ) {
+			Dialog::enqueue_assets();
+		}
 	}
 
 	/**

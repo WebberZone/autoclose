@@ -79,6 +79,12 @@ Keeps backslashes in settings values and adds a Save Changes button to the setti
 
 == Changelog ==
 
+= 3.2.4 =
+
+**Changed**
+
+* Settings and cleanup confirmations now use accessible dialogs.
+
 = 3.2.3 =
 
 Release date: 21 November 2026

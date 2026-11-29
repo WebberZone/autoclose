@@ -78,14 +78,14 @@ if ( ! defined( 'WPINC' ) ) {
 				</div>
 				<div class="inside">
 					<p>
-						<input name="acc_opencomments" type="submit" id="acc_opencomments" value="<?php esc_html_e( 'Open Comments', 'autoclose' ); ?>" class="button button-secondary" onclick="if (!confirm('Do you want to open comments on all posts and post types?')) return false;" />
+						<input name="acc_opencomments" type="submit" id="acc_opencomments" value="<?php esc_attr_e( 'Open Comments', 'autoclose' ); ?>" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Do you want to open comments on all posts and post types?', 'autoclose' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Open comments across the site?', 'autoclose' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'autoclose' ); ?>" />
 
-						<input name="acc_openpings" type="submit" id="acc_openpings" value="<?php esc_html_e( 'Open Pings', 'autoclose' ); ?>" class="button button-secondary" onclick="if (!confirm('Do you want to open pings on all posts and post types?')) return false;" />
+						<input name="acc_openpings" type="submit" id="acc_openpings" value="<?php esc_attr_e( 'Open Pings', 'autoclose' ); ?>" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Do you want to open pings on all posts and post types?', 'autoclose' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Open pings across the site?', 'autoclose' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'autoclose' ); ?>" />
 					</p>
 					<p>
-						<input name="acc_closecomments" type="submit" id="acc_closecomments" value="<?php esc_html_e( 'Close Comments', 'autoclose' ); ?>" class="button button-secondary" onclick="if (!confirm('Do you want to close comments on all posts and post types?')) return false;" />
+						<input name="acc_closecomments" type="submit" id="acc_closecomments" value="<?php esc_attr_e( 'Close Comments', 'autoclose' ); ?>" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Do you want to close comments on all posts and post types?', 'autoclose' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Close comments across the site?', 'autoclose' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'autoclose' ); ?>" />
 
-						<input name="acc_closepings" type="submit" id="acc_closepings" value="<?php esc_html_e( 'Close Pings', 'autoclose' ); ?>" class="button button-secondary" onclick="if (!confirm('Do you want to close pings on all posts and post types?')) return false;" />
+						<input name="acc_closepings" type="submit" id="acc_closepings" value="<?php esc_attr_e( 'Close Pings', 'autoclose' ); ?>" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'Do you want to close pings on all posts and post types?', 'autoclose' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Close pings across the site?', 'autoclose' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'autoclose' ); ?>" />
 					</p>
 				</div>
 			</div>
@@ -97,7 +97,7 @@ if ( ! defined( 'WPINC' ) ) {
 				<div class="inside">
 					<p>
 						<input name="acc_preview_pingtracks" type="submit" id="acc_preview_pingtracks" value="<?php esc_attr_e( 'Preview changes', 'autoclose' ); ?>" class="button button-secondary" />
-						<input name="acc_delete_pingtracks" type="submit" id="acc_delete_pingtracks" value="<?php esc_attr_e( 'Delete pingbacks/trackbacks', 'autoclose' ); ?>" class="button button-secondary" onclick="if (!confirm('<?php esc_attr_e( 'This will delete all pingbacks/trackbacks permanently. Proceed?', 'autoclose' ); ?>')) return false;" />
+						<input name="acc_delete_pingtracks" type="submit" id="acc_delete_pingtracks" value="<?php esc_attr_e( 'Delete pingbacks/trackbacks', 'autoclose' ); ?>" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'This permanently deletes all pingbacks and trackbacks.', 'autoclose' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Delete all pingbacks and trackbacks?', 'autoclose' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Delete permanently', 'autoclose' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'autoclose' ); ?>" data-wz-confirm-destructive="true" />
 					</p>
 					<p class="description">
 						<?php esc_html_e( 'This is a permanent change. Once you go through with this, there is no way to restore your pingbacks/trackbacks. Please backup your database before proceeding.', 'autoclose' ); ?>
@@ -115,7 +115,7 @@ if ( ! defined( 'WPINC' ) ) {
 				<div class="inside">
 					<p>
 						<input name="acc_preview_revisions" type="submit" id="acc_preview_revisions" value="<?php esc_attr_e( 'Preview changes', 'autoclose' ); ?>" class="button button-secondary" />
-						<input name="acc_delete_revisions" type="submit" id="acc_delete_revisions" value="<?php esc_attr_e( 'Delete all revisions', 'autoclose' ); ?>" class="button button-secondary" onclick="if (!confirm('<?php esc_attr_e( 'This deletes every revision permanently, ignoring retention limits and the age setting, and includes autosaves. Proceed?', 'autoclose' ); ?>')) return false;" />
+						<input name="acc_delete_revisions" type="submit" id="acc_delete_revisions" value="<?php esc_attr_e( 'Delete all revisions', 'autoclose' ); ?>" class="button button-secondary" data-wz-confirm="<?php esc_attr_e( 'This permanently deletes every revision, ignores retention and age limits, and includes autosaves.', 'autoclose' ); ?>" data-wz-confirm-title="<?php esc_attr_e( 'Delete all revisions?', 'autoclose' ); ?>" data-wz-confirm-label="<?php esc_attr_e( 'Delete permanently', 'autoclose' ); ?>" data-wz-cancel-label="<?php esc_attr_e( 'Cancel', 'autoclose' ); ?>" data-wz-confirm-destructive="true" />
 					</p>
 					<p class="description">
 						<?php esc_html_e( 'This is a permanent change. Once you go through with this, there is no way to restore your revisions. Please backup your database before proceeding.', 'autoclose' ); ?>
