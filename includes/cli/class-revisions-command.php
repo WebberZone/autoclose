@@ -192,7 +192,7 @@ class Revisions_Command extends Base_Command {
 			$this->report(
 				$format,
 				'dry-run',
-				$preview_data['status'] ?? 'failed',
+				$preview_data['status'],
 				$preview_data,
 				$post_ids,
 				(int) ( $preview_data['affected'] ?? 0 ),

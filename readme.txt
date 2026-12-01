@@ -84,6 +84,7 @@ Keeps backslashes in settings values and adds a Save Changes button to the setti
 **Changed**
 
 * Settings and cleanup confirmations now use accessible dialogs.
+* Removed a redundant status fallback in the `wp autoclose revisions` dry-run report.
 
 = 3.2.3 =
 
