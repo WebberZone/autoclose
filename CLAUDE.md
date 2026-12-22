@@ -5,7 +5,6 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No suggestions outside the scope of what was asked
 - Skip preamble and trailing summaries
 
@@ -24,7 +23,7 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 
 ## Plugin Overview
 
-**Auto-Close Comments, Pingbacks and Trackbacks** (slug: `autoclose`) is a WordPress plugin (v3.2.1) that closes comments/pingbacks/trackbacks after a configurable age or approved-comment count, manages revision limits, and can block self-pings, via WP-Cron (`acc_cron_hook`). Namespace: `WebberZone\AutoClose`. Requires WordPress 6.6+, PHP 7.4+. No Freemius.
+**Auto-Close Comments, Pingbacks and Trackbacks** (slug: `autoclose`) is a WordPress plugin that closes comments/pingbacks/trackbacks after a configurable age or approved-comment count, manages revision limits, and can block self-pings, via WP-Cron (`acc_cron_hook`). Namespace: `WebberZone\AutoClose`. Requires WordPress 6.6+, PHP 7.4+. No Freemius.
 
 Constants defined in `autoclose.php`: `ACC_PLUGIN_VERSION`, `ACC_PLUGIN_DIR`, `ACC_PLUGIN_URL`, `ACC_PLUGIN_FILE`.
 
@@ -145,4 +144,4 @@ The Settings API (`includes/admin/settings/*.php`) and Admin Banner (`includes/a
 
 ## Versioning
 
-WordPress-style: once a version is released (matches `Stable tag`/git tag), all further changes — code, `@since`, changelog — go in the next version: `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features/deprecations. Never `X+1.0.0`. Full rule: [../CLAUDE.md](../CLAUDE.md#versioning).
+WordPress-style: once a version is released (matches `Stable tag`/git tag), all further changes — code, `@since`, changelog — go in the next version: `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features/deprecations. Never `X+1.0.0`. Full rule: the `webberzone-release` skill.
