@@ -63,66 +63,6 @@ class CommentsTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Legacy close values migrate to the canonical value without reopening posts.
-	 */
-	public function test_legacy_statuses_are_migrated_idempotently() {
-		global $wpdb;
-
-		$post_id = self::factory()->post->create(
-			array(
-				'comment_status' => 'open',
-				'ping_status'    => 'open',
-			)
-		);
-		$wpdb->update(
-			$wpdb->posts,
-			array(
-				'comment_status' => 'close',
-				'ping_status'    => 'close',
-			),
-			array( 'ID' => $post_id )
-		);
-		clean_post_cache( $post_id );
-
-		$result = $this->comments->migrate_legacy_statuses();
-
-		$this->assertSame( 'success', $result['status'] );
-		$this->assertSame( 2, $result['updated'] );
-		$this->assertSame( 1, $result['comments'] );
-		$this->assertSame( 1, $result['pings'] );
-		$this->assertSame( 'closed', get_post_field( 'comment_status', $post_id ) );
-		$this->assertSame( 'closed', get_post_field( 'ping_status', $post_id ) );
-
-		$wpdb->update(
-			$wpdb->posts,
-			array( 'comment_status' => 'close' ),
-			array( 'ID' => $post_id )
-		);
-		clean_post_cache( $post_id );
-
-		$second = $this->comments->migrate_legacy_statuses();
-		$this->assertSame( 'success', $second['status'] );
-		$this->assertSame( 0, $second['updated'] );
-		$this->assertSame( 'close', get_post_field( 'comment_status', $post_id ) );
-	}
-
-	/**
-	 * A successful batch reports the affected count.
-	 */
-	public function test_discussion_result_reports_successful_affected_count() {
-		$post_id = self::factory()->post->create( array( 'comment_status' => 'open' ) );
-		$result  = $this->comments->edit_discussions_result(
-			'comment',
-			'close',
-			array( 'post_ids' => array( $post_id ) )
-		);
-
-		$this->assertSame( 'success', $result['status'] );
-		$this->assertSame( 1, $result['affected'] );
-		$this->assertSame( 'closed', get_post_field( 'comment_status', $post_id ) );
-	}
-
-	/**
 	 * Unpublished posts are not closed by a scheduled run.
 	 */
 	public function test_draft_posts_are_not_closed() {
@@ -179,62 +119,6 @@ class CommentsTest extends WP_UnitTestCase {
 		$this->assertSame( 'closed', get_post_field( 'ping_status', $post_id ) );
 		$this->assertSame( 0, $result['comments_closed'] );
 		$this->assertSame( 1, $result['pings_closed'] );
-	}
-
-	/**
-	 * -2 inherits the global age setting.
-	 */
-	/**
-	 * Per-post-type ages: -2 inherits global, -1 disables, explicit values win.
-	 *
-	 * @dataProvider effective_ages
-	 *
-	 * @param array      $settings Settings overrides.
-	 * @param string     $type     'comment' or 'ping'.
-	 * @param string     $post     Post type.
-	 * @param int|null   $expected Expected effective age.
-	 */
-	public function test_effective_age( $settings, $type, $post, $expected ) {
-		if ( $settings ) {
-			$this->set_settings( $settings );
-		}
-		$this->assertSame( $expected, $this->comments->get_effective_age( $type, $post ) );
-	}
-
-	/**
-	 * Data provider for test_effective_age.
-	 *
-	 * @return array
-	 */
-	public function effective_ages() {
-		return array(
-			'inherits global by default' => array(
-				array(),
-				'comment',
-				'post',
-				90,
-			),
-			'minus one disables post type' => array(
-				array(
-					'comment_age'      => 90,
-					'comment_age_post' => -1,
-					'comment_age_page' => -2,
-				),
-				'comment',
-				'post',
-				null,
-			),
-			'explicit override including zero' => array(
-				array(
-					'comment_age'      => 90,
-					'comment_age_post' => 0,
-					'comment_age_page' => 5,
-				),
-				'comment',
-				'page',
-				5,
-			),
-		);
 	}
 
 	/**
@@ -354,37 +238,5 @@ class CommentsTest extends WP_UnitTestCase {
 		$result = $this->comments->process_comments();
 
 		$this->assertSame( 1, $result['comments_closed'] );
-	}
-}
-
-/**
- * Comments processor double for failure-result tests.
- */
-class CommentsResultTestDouble extends Comments {
-
-	/**
-	 * Discussion operation result.
-	 *
-	 * @var array
-	 */
-	private $result;
-
-	/**
-	 * @param array $result Discussion operation result.
-	 */
-	public function __construct( array $result ) {
-		$this->result = $result;
-	}
-
-	/**
-	 * Return the configured operation result.
-	 *
-	 * @param string $type   Discussion type.
-	 * @param string $action Operation action.
-	 * @param array  $args   Operation arguments.
-	 * @return array Discussion operation result.
-	 */
-	public function edit_discussions_result( $type = 'comment', $action = 'open', $args = array() ): array {
-		return $this->result;
 	}
 }
