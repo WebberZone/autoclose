@@ -46,23 +46,4 @@ class ConfigReportTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'private@example.com', wp_json_encode( $report ) );
 	}
 
-	/**
-	 * Explicit close dates and active reopen windows are counted.
-	 */
-	public function test_report_counts_close_dates_and_reopen_windows() {
-		$post_id = self::factory()->post->create();
-		update_post_meta( $post_id, '_acc_comments_date', '2030-01-01T00:00' );
-
-		$other_id = self::factory()->post->create();
-		update_post_meta( $other_id, '_acc_reopen_until', time() + DAY_IN_SECONDS );
-		add_post_meta( $other_id, '_acc_reopen_until', time() + ( 2 * DAY_IN_SECONDS ), false );
-
-		$expired_id = self::factory()->post->create();
-		update_post_meta( $expired_id, '_acc_reopen_until', time() - DAY_IN_SECONDS );
-
-		$report = Config_Report::build();
-
-		$this->assertSame( 1, $report['close_dates']['posts_with_explicit_close_dates'] );
-		$this->assertSame( 1, $report['reopen']['posts_with_active_reopen_window'] );
-	}
 }

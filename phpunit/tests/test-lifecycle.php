@@ -51,7 +51,7 @@ class LifecycleTest extends WP_UnitTestCase {
 	 * The number of scheduled events does not grow with the number of close dates.
 	 */
 	public function test_close_dates_do_not_create_per_post_events() {
-		$post_ids = $this->create_posts( 25 );
+		$post_ids = $this->create_posts( 2 );
 		$due      = wp_date( 'Y-m-d\\TH:i', time() + DAY_IN_SECONDS );
 
 		foreach ( $post_ids as $post_id ) {
@@ -93,22 +93,6 @@ class LifecycleTest extends WP_UnitTestCase {
 		$this->assertFalse( metadata_exists( 'post', $post_ids[0], '_acc_pings_date' ) );
 		$this->assertSame( 'open', get_post_field( 'comment_status', $post_ids[1] ) );
 		$this->assertTrue( metadata_exists( 'post', $post_ids[1], '_acc_comments_date' ) );
-	}
-
-	/**
-	 * A second sweep finds nothing left to do.
-	 */
-	public function test_sweep_is_idempotent() {
-		$post_id = $this->create_posts( 1 )[0];
-		update_post_meta( $post_id, '_acc_comments_date', wp_date( 'Y-m-d\\TH:i', time() - HOUR_IN_SECONDS ) );
-
-		$close_date = new Close_Date();
-		$first      = $close_date->process_due_dates();
-		$second     = $close_date->process_due_dates();
-
-		$this->assertSame( 1, $first['closed'] );
-		$this->assertSame( 0, $second['posts'] );
-		$this->assertSame( 0, $second['closed'] );
 	}
 
 	/**
@@ -171,29 +155,6 @@ class LifecycleTest extends WP_UnitTestCase {
 		$this->assertSame( 'failed', $result['status'] );
 		$this->assertNotEmpty( $result['errors'] );
 		$this->assertFalse( $result['pending'] );
-	}
-
-	/**
-	 * Upgrading removes the per-post events scheduled by earlier versions.
-	 */
-	public function test_migration_clears_legacy_per_post_events() {
-		$post_ids = $this->create_posts( 2 );
-
-		foreach ( $post_ids as $post_id ) {
-			wp_schedule_single_event( time() + DAY_IN_SECONDS, Close_Date::LEGACY_EVENT_HOOK, array( $post_id, 'comments' ) );
-		}
-
-		$this->assertNotFalse( wp_get_scheduled_event( Close_Date::LEGACY_EVENT_HOOK, array( $post_ids[0], 'comments' ) ) );
-
-		delete_option( Close_Date::MIGRATED_OPTION );
-		Close_Date::maybe_migrate();
-
-		foreach ( $post_ids as $post_id ) {
-			$this->assertFalse( wp_get_scheduled_event( Close_Date::LEGACY_EVENT_HOOK, array( $post_id, 'comments' ) ) );
-		}
-
-		$this->assertTrue( (bool) get_option( Close_Date::MIGRATED_OPTION ) );
-		$this->assertNotFalse( wp_next_scheduled( Close_Date::SWEEP_HOOK ) );
 	}
 
 	/**

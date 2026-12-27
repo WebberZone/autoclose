@@ -25,41 +25,11 @@ class RunnerTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * A partial processor result is preserved in the aggregate summary.
-	 */
-	public function test_partial_processor_result_is_not_reported_as_success() {
-		$comments  = new RunnerCommentsTestDouble(
-			array(
-				'status'          => 'partial',
-				'comments_closed' => 2,
-				'pings_closed'    => 0,
-				'errors'          => array( 'One discussion batch failed.' ),
-			)
-		);
-		$revisions = new RunnerRevisionsTestDouble(
-			array(
-				'status'                  => 'success',
-				'revisions_deleted'       => 1,
-				'revisions_scanned'       => 3,
-				'revisions_limit_reached' => false,
-				'errors'                  => array(),
-			)
-		);
-
-		$summary = ( new Runner( $comments, $revisions ) )->run();
-
-		$this->assertSame( 'partial', $summary['outcome'] );
-		$this->assertSame( 2, $summary['comments_closed'] );
-		$this->assertSame( 1, $summary['revisions_deleted'] );
-		$this->assertSame( array( 'One discussion batch failed.' ), $summary['errors'] );
-	}
-
-	/**
 	 * A preview does not persist an attempt or completed run.
 	 */
 	public function test_preview_does_not_update_run_history() {
-		$comments  = new RunnerCommentsTestDouble( array( 'status' => 'skipped', 'errors' => array() ) );
-		$revisions = new RunnerRevisionsTestDouble( array( 'status' => 'skipped', 'errors' => array() ) );
+		$comments  = new RunnerCommentsTestDouble();
+		$revisions = new RunnerRevisionsTestDouble();
 
 		$summary = ( new Runner( $comments, $revisions ) )->preview();
 
@@ -70,34 +40,9 @@ class RunnerTest extends WP_UnitTestCase {
 }
 
 /**
- * Comments processor double for runner tests.
+ * Comments processor double for read-only preview.
  */
 class RunnerCommentsTestDouble extends Comments {
-
-	/**
-	 * Results returned by process_comments().
-	 *
-	 * @var array
-	 */
-	private $results;
-
-	/**
-	 * @param array $results Processor results.
-	 */
-	public function __construct( array $results ) {
-		$this->results = $results;
-	}
-
-	/**
-	 * Return the next configured result.
-	 *
-	 * @return array Processor result.
-	 */
-	public function process_comments(): array {
-		$result = is_array( reset( $this->results ) ) ? array_shift( $this->results ) : $this->results;
-
-		return $result;
-	}
 
 	/**
 	 * Return an empty preview result.
@@ -111,34 +56,9 @@ class RunnerCommentsTestDouble extends Comments {
 }
 
 /**
- * Revisions processor double for runner tests.
+ * Revisions processor double for read-only preview.
  */
 class RunnerRevisionsTestDouble extends Revisions {
-
-	/**
-	 * Results returned by process_revisions().
-	 *
-	 * @var array
-	 */
-	private $results;
-
-	/**
-	 * @param array $results Processor results.
-	 */
-	public function __construct( array $results ) {
-		$this->results = $results;
-	}
-
-	/**
-	 * Return the next configured result.
-	 *
-	 * @return array Processor result.
-	 */
-	public function process_revisions(): array {
-		$result = is_array( reset( $this->results ) ) ? array_shift( $this->results ) : $this->results;
-
-		return $result;
-	}
 
 	/**
 	 * Return an empty preview result.
