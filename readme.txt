@@ -86,6 +86,13 @@ Keeps backslashes in settings values and adds a Save Changes button to the setti
 * Settings and cleanup confirmations now use accessible dialogs.
 * Removed a redundant status fallback in the `wp autoclose revisions` dry-run report.
 
+**Fixed**
+
+* Settings links with a `tab` parameter opened the first tab instead.
+* Switching settings tabs left the page scrolled down.
+* Settings tab scripts could break tabbed fields on post edit screens.
+* Some settings screen text, including search messages, could not be translated.
+
 = 3.2.3 =
 
 Release date: 21 November 2026
