@@ -2,7 +2,7 @@
 Tags: comments, pingback, revisions, spam, anti-spam
 Contributors: webberzone, Ajay
 Donate link: https://webberzone.com/go/donate-wz
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -74,8 +74,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Upgrade Notice ==
 
-= 3.2.3 =
-Keeps backslashes in settings values and adds a Save Changes button to the settings navigation. No action needed.
+= 3.2.4 =
+Fixes the setup wizard Enter key, settings tabs, and meta box labels for screen readers. Confirmations now use accessible dialogs. No action needed.
 
 == Changelog ==
 
@@ -88,10 +88,12 @@ Keeps backslashes in settings values and adds a Save Changes button to the setti
 
 **Fixed**
 
+* Pressing Enter in the setup wizard went to the previous step instead of advancing.
 * Settings links with a `tab` parameter opened the first tab instead.
 * Switching settings tabs left the page scrolled down.
 * Settings tab scripts could break tabbed fields on post edit screens.
 * Some settings screen text, including search messages, could not be translated.
+* Screen readers did not announce labels for some meta box fields and option groups.
 
 = 3.2.3 =
 
