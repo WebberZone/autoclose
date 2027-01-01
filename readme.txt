@@ -81,6 +81,8 @@ Fixes the setup wizard Enter key, settings tabs, and meta box labels for screen 
 
 = 3.2.4 =
 
+Release date: 31 December 2026
+
 **Changed**
 
 * Settings and cleanup confirmations now use accessible dialogs.
